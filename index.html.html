@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>NextBotX's GFX</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
+body{background:#0b0b0b;color:#fff;overflow-x:hidden;scroll-behavior:smooth}
+
+/* NAVBAR */
+nav{position:fixed;width:100%;top:0;left:0;padding:15px 40px;display:flex;justify-content:space-between;align-items:center;background:rgba(0,0,0,0.65);backdrop-filter:blur(8px);z-index:100}
+nav .logo{font-size:1.8rem;font-weight:700;color:#00f2ff;text-shadow:0 0 10px #00f2ff,0 0 25px #00f2ff,0 0 50px #00f2ff;animation:glowPulse 3s infinite alternate}
+@keyframes glowPulse{from{text-shadow:0 0 8px #00f2ff;}to{text-shadow:0 0 30px #00f2ff,0 0 60px #00f2ff;}}
+
+nav ul{display:flex;list-style:none;gap:25px}
+nav ul li a{text-decoration:none;color:#fff;font-weight:500;transition:0.3s}
+nav ul li a:hover{color:#00f2ff}
+
+/* HERO */
+header{height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;background:url('mafiso3.0 (2).png') center/cover no-repeat;position:relative}
+header::after{content:'';position:absolute;inset:0;background:rgba(0,0,0,0.6)}
+header h1,header p{position:relative;z-index:1}
+header h1{font-size:4rem;color:#00f2ff;text-shadow:0 0 20px #00f2ff,0 0 40px #00f2ff;animation:fadeInUp 1.5s ease forwards}
+header p{margin-top:15px;font-size:1.3rem;color:#ccc;animation:fadeInUp 2s ease forwards}
+@keyframes fadeInUp{from{opacity:0;transform:translateY(40px);}to{opacity:1;transform:translateY(0);}}
+
+/* GALLERY */
+.gallery{padding:100px 10%;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:25px;background:#111;position:relative;z-index:1}
+.gallery img{width:100%;border-radius:15px;transition:transform 0.4s ease,box-shadow 0.4s ease;cursor:pointer;object-fit:cover}
+.gallery img:hover{transform:scale(1.05);box-shadow:0 0 30px #00f2ff}
+
+/* LIGHTBOX */
+.lightbox{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.85);backdrop-filter:blur(8px);justify-content:center;align-items:center;z-index:200}
+.lightbox img{max-width:90%;max-height:85%;border-radius:15px;box-shadow:0 0 50px #00f2ff;animation:zoomIn 0.4s ease}
+@keyframes zoomIn{from{transform:scale(0.8);opacity:0;}to{transform:scale(1);opacity:1;}}
+
+/* CONTACT */
+.contact{text-align:center;padding:100px 10%;background:#0f0f0f}
+.contact h2{font-size:2.5rem;color:#00f2ff;margin-bottom:1rem}
+.contact p{font-size:1.2rem;margin-bottom:2rem;color:#ccc}
+.discord-btn{display:inline-flex;align-items:center;gap:10px;text-decoration:none;background:linear-gradient(90deg,#5865f2,#00f2ff);padding:1rem 2rem;border-radius:40px;font-weight:700;color:white;transition:0.3s;animation:buttonGlow 2s infinite alternate}
+.discord-btn:hover{transform:scale(1.08)}
+@keyframes buttonGlow{from{box-shadow:0 0 15px #00f2ff;}to{box-shadow:0 0 35px #00f2ff,0 0 60px #5865f2;}}
+
+footer{text-align:center;padding:30px;background:#080808;color:#888;font-size:0.9rem}
+</style>
+</head>
+
+<body>
+<nav>
+  <div class="logo">NextBotX</div>
+  <ul>
+    <li><a href="#home">Home</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<header id="home">
+  <h1>Welcome to NextBotX's GFX</h1>
+  <p>Roblox Cinematic • Stylish • Storytelling GFX</p>
+</header>
+
+<section id="gallery" class="gallery">
+  <img src="alrigrender.png" alt="GFX 1">
+  <img src="AnotherGFX!.png" alt="GFX 2">
+  <img src="Barishkadosa.png" alt="GFX 3">
+  <img src="Adobe Express - file (3).png" alt="GFX 4">
+  <img src="GangstersParadise.png" alt="GFX 5">
+  <img src="rivalsgfxsoop.png" alt="GFX 6">
+  <img src="mafiso3.0 (2).png" alt="GFX 7">
+  <img src="snowmilitaryfirststtempt.png" alt="GFX 8">
+</section>
+
+<section id="contact" class="contact">
+  <h2>Work With Me</h2>
+  <p>Want a Roblox GFX like these? Contact me below:</p>
+  <a href="https://discord.gg/VcmTtS2vUf" target="_blank" class="discord-btn">
+    <img src="https://cdn-icons-png.flaticon.com/512/5968/5968756.png" width="26" alt="Discord">
+    Order on Discord
+  </a>
+  <p style="margin-top:1.5rem;">Discord: <strong>nextbot_x</strong></p>
+</section>
+
+<footer>© 2025 NextBotX. All Rights Reserved.</footer>
+
+<script>
+const imgs=document.querySelectorAll('.gallery img');
+const lightbox=document.createElement('div');
+lightbox.classList.add('lightbox');
+const img=document.createElement('img');
+lightbox.appendChild(img);
+document.body.appendChild(lightbox);
+imgs.forEach(i=>i.addEventListener('click',()=>{img.src=i.src;lightbox.style.display='flex';}));
+lightbox.addEventListener('click',()=>lightbox.style.display='none');
+</script>
+</body>
+</html>
